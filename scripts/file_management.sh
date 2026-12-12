@@ -4,7 +4,8 @@
 set -e
 
 # Define the main test directory
-BASE_DIR="$HOME/OS-Project/data/file_management"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+BASE_DIR="$PROJECT_DIR/data/file_management"
 
 # Display the title
 echo "File and Directory Management"

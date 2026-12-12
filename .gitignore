@@ -18,3 +18,11 @@ reports/*
 # Temporary files
 *.tmp
 *.swp
+
+# Generated test directories
+/data/file_management/
+/data/permissions_test/
+/data/restore_test/
+
+# Compiled program output
+/build/
