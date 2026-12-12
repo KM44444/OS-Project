@@ -1,1 +1,1 @@
-Toolkit mode: Standard
+Toolkit mode: Development
