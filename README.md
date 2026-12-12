@@ -22,3 +22,20 @@ Programming Environment and Version Control.
 
 ## Project Status
 Under Development.
+
+## Main Features
+
+- File and directory management
+- Search and text processing
+- Linux permissions and user information
+- System information reporting
+- Automated backup and restore
+- Interactive administration menu
+- Programming examples in five languages
+- Git and GitHub version control
+
+## Launch the Administration Toolkit
+
+Run the following command from the project root:
+
+    bash scripts/main_menu.sh
