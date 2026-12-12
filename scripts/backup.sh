@@ -74,34 +74,70 @@ list_backups() {
 
 # Restore a selected backup archive
 restore_backup() {
-
     local ARCHIVE="${1:-}"
 
-    # Validate archive path
     if [ -z "$ARCHIVE" ] || [ ! -f "$ARCHIVE" ]; then
         echo "[ERROR] Backup file not found."
         return 1
     fi
 
-    # Check archive integrity
-    if ! tar -tzf "$ARCHIVE" > /dev/null 2>&1; then
+    if ! tar -tzf "$ARCHIVE" >/dev/null 2>&1; then
         echo "[ERROR] Invalid or corrupted archive."
         return 1
     fi
 
-    # Create a unique restoration directory
+    # Validate every archive member before extraction.
+    python3 - "$ARCHIVE" <<'PY'
+import sys
+import tarfile
+import posixpath
+
+archive = sys.argv[1]
+
+try:
+    with tarfile.open(archive, "r:gz") as tar:
+        for member in tar.getmembers():
+            name = member.name
+
+            if not name or name.startswith("/"):
+                raise ValueError("Absolute or empty path")
+
+            normalized = posixpath.normpath(name)
+
+            if normalized == ".." or normalized.startswith("../"):
+                raise ValueError("Path traversal detected")
+
+            if normalized != "backup_test" and not normalized.startswith("backup_test/"):
+                raise ValueError("Unexpected archive path")
+
+            if member.issym() or member.islnk():
+                raise ValueError("Links are not allowed")
+
+            if not (member.isdir() or member.isfile()):
+                raise ValueError("Unsupported archive member type")
+
+except (tarfile.TarError, OSError, ValueError) as error:
+    print(f"[ERROR] Unsafe archive: {error}", file=sys.stderr)
+    sys.exit(1)
+PY
+
+    if [ $? -ne 0 ]; then
+        return 1
+    fi
+
     mkdir -p "$RESTORE_DIR"
 
     local DESTINATION
-    DESTINATION=$(mktemp -d "$RESTORE_DIR/restore_XXXXXX")
+    DESTINATION=$(mktemp -d "$RESTORE_DIR/restore_XXXXXX") || return 1
 
-    # Extract the backup
-    if tar -xzf "$ARCHIVE" -C "$DESTINATION"; then
+    if tar --no-same-owner --no-same-permissions \
+        -xzf "$ARCHIVE" -C "$DESTINATION"; then
         echo "[OK] Backup restored successfully."
         echo "Restore location: $DESTINATION"
         tree "$DESTINATION"
     else
         echo "[ERROR] Restore failed."
+        rm -rf "$DESTINATION"
         return 1
     fi
 }
