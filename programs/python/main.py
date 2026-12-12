@@ -1,8 +1,20 @@
+import sys
+
+
+# Read one line and handle an unexpectedly closed input stream.
+def read_input(prompt):
+    try:
+        return input(prompt)
+    except EOFError:
+        print("\n[ERROR] Input closed.", file=sys.stderr)
+        raise SystemExit(1)
+
+
 # Read and validate a grade
 def read_grade(subject):
     while True:
         try:
-            grade = float(input(f"Enter {subject} grade: "))
+            grade = float(read_input(f"Enter {subject} grade: "))
 
             if 0 <= grade <= 100:
                 return grade
@@ -18,7 +30,7 @@ print("Student Grade Calculator - Python")
 
 # Read and validate the student name
 while True:
-    name = input("Enter student name: ").strip()
+    name = read_input("Enter student name: ").strip()
 
     if name:
         break
