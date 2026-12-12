@@ -71,22 +71,27 @@ getent group "$(id -gn)"
 # Test current user permissions
 echo "Permission Tests"
 
+FAILED_TESTS=0
+
 if [ -r "$TEST_FILE" ]; then
     echo "[PASS] File is readable."
 else
     echo "[FAIL] File is not readable."
+    FAILED_TESTS=$((FAILED_TESTS + 1))
 fi
 
 if [ -w "$TEST_FILE" ]; then
     echo "[PASS] File is writable."
 else
-    echo "[FAIL] File is not writable."
+    echo "[FAIL] File is not writable.
+    FAILED_TESTS=$((FAILED_TESTS + 1))"
 fi
 
 if [ -x "$TEST_FILE" ]; then
     echo "[PASS] File has execute permission."
 else
     echo "[FAIL] File has no execute permission."
+    FAILED_TESTS=$((FAILED_TESTS + 1))
 fi
 
 # Remove execute permission
@@ -97,6 +102,7 @@ if [ ! -x "$TEST_FILE" ]; then
     echo "[PASS] Execute permission removed."
 else
     echo "[FAIL] Execute permission was not removed."
+    FAILED_TESTS=$((FAILED_TESTS + 1))
 fi
 
 echo "Final file permissions:"
@@ -114,3 +120,15 @@ echo "[INFO] Administrative commands are displayed only."
 echo "[INFO] No system accounts were modified."
 
 echo "Permissions demonstration completed."
+
+# Display the final test result
+echo "Failed tests: $FAILED_TESTS"
+
+if [ "$FAILED_TESTS" -gt 0 ]; then
+    echo "[ERROR] Some permission tests failed."
+    exit 1
+else
+    echo "[OK] All permission tests passed."
+    exit 0
+fi
+
