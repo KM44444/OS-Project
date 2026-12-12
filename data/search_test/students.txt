@@ -1,0 +1,10 @@
+Ahmed Linux 90
+Mohamed Python 85
+Ali Linux 75
+Omar Java 80
+Ahmed Linux 90
+Faris Bash 95
+Amir Linux 95
+Hassan Python 70
+Omar Java 80
+Khaled C++ 88

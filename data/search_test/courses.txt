@@ -1,0 +1,8 @@
+Linux
+Python
+Java
+Bash
+C
+C++
+Linux
+Python
