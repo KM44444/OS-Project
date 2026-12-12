@@ -1,1 +1,1 @@
-Toolkit mode: Automation
+Toolkit mode: Automation and Development
