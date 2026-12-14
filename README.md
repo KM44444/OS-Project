@@ -6,6 +6,11 @@
 
 The Linux Administration Toolkit is a command-line project designed to demonstrate practical Linux system administration, Bash automation, programming environments, and Git version control.
 
+## Team
+
+- Amir Hany — 224101521
+- Faris Firas — 224101606 (Git author: `Frs18-b`)
+
 ## Development Environment
 
 | Component | Version |
@@ -57,7 +62,7 @@ Install the required dependencies:
 
 ```bash
 sudo apt update
-sudo apt install -y build-essential openjdk-21-jdk-headless python3 git tree
+sudo apt install -y build-essential openjdk-21-jdk-headless python3 git tree mawk
 ```
 
 ## Running the Administration Toolkit
@@ -147,26 +152,35 @@ The project demonstrates:
 - Branch merging
 - Merge conflict resolution
 
-## Testing
+## Automated Testing and Quality Assurance
 
-Testing activities include:
+Run from the repository root as a normal user:
 
-- Bash syntax checking
-- Repeated script execution
-- Invalid input handling
-- File permission verification
-- Backup and restoration comparison
-- Missing and corrupted archive handling
-- Main menu integration testing
-- Programming language execution
-- Execution from a fresh repository clone
+```bash
+bash tests/run_all_tests.sh
+echo $?
+```
 
-Actual testing evidence is maintained separately.
+| Test file | Purpose |
+|---|---|
+| `tests/test_scripts.sh` | Syntax, administration operations, backup security regressions and menu exit handling |
+| `tests/test_programs.sh` | Compilation and execution checks for five languages, invalid grades and closed input |
+| `tests/run_all_tests.sh` | Runs both groups; returns non-zero if either group fails |
+
+The administration tests use temporary copies of the scripts and sample data. The program tests build in a temporary directory. See [QA review](docs/QA_REVIEW.md) for findings and [Testing report](docs/Testing_Report.pdf) for evidence and limitations.
+
+At source snapshot `26c0ca9`, the suite recorded 22 administration checks and 23 programming checks passing (45 total, zero failures). The final runner summary counts two groups, not 45 individual checks. The results were reproduced in a separate Debian 13 container, both as root and as an unprivileged user, with the test suite's tree display fallback. This is not a claim of a new run on either student's Ubuntu device.
+
+The earlier manual full-menu demonstration and fresh-clone five-language execution are separate evidence. The automated menu checks currently cover exit and closed input, not every menu option.
+
+## Team Collaboration and Revision History
+
+The recorded history at `26c0ca9` contains 24 commits: 22 attributed to Amir Hany and 2 to `Frs18-b` (Faris Firas), including the merge of the automated-testing branch. The QA feature (`dea1953`) adds the test suite, archive validation, Python EOF handling and QA documentation. These statistics describe the source snapshot before this documentation update.
 
 ## Safety and Portability
 
 - Scripts use designated test directories.
-- Backup restoration uses separate directories.
+- Backup restoration uses separate directories and validates archive members with Python tarfile before extraction. Absolute paths, escaping normalized paths, unexpected roots, links and unsupported member types are rejected; extraction does not preserve archive owners or permissions. This is not a complete security guarantee.
 - Backup names are unique to prevent overwriting.
 - Dynamic project paths improve portability.
 - Generated files are excluded from Git tracking.
@@ -174,7 +188,7 @@ Actual testing evidence is maintained separately.
 
 ## Known Limitations
 
-- The development environment uses Ubuntu under WSL2.
+- The development environment uses Ubuntu under WSL2; instructor acceptance remains to be confirmed.
 - Actual system account administration is subject to instructor permission.
 - Backup restoration is intended for trusted project-generated archives.
 - The Bash grade calculator requires AWK.
@@ -192,4 +206,4 @@ https://github.com/KM44444/OS-Project
 
 ## Project Status
 
-Core implementation completed. Final documentation, verification, and academic submission preparation are in progress.
+Core implementation and QA updates are present. Final student verification, instructor approval where required, AI declaration signatures and live demonstration remain pending. GitHub Actions and expanded automated menu integration are not implemented in this snapshot.
