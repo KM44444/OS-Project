@@ -26,3 +26,6 @@ reports/*
 
 # Compiled program output
 /build/
+
+# Windows download metadata
+*:Zone.Identifier
